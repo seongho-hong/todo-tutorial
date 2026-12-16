@@ -67,8 +67,10 @@ export function TodoApp() {
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
         onKeyDown={handleKeyDown}
-        placeholder="할 일을 입력하고 Enter"
+        placeholder="할 일을 입력하고 Enter…"
         aria-label="새 할 일"
+        name="new-todo"
+        autoComplete="off"
         autoFocus
       />
       <Tabs value={filter} onValueChange={(v) => setFilter(v as Filter)}>
@@ -178,6 +180,11 @@ function TodoItem({
       ) : (
         <span
           onDoubleClick={startEdit}
+          // 키보드로도 수정할 수 있게 포커스와 Enter/F2를 지원한다
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === "F2") startEdit()
+          }}
           className={cn(
             "flex-1 cursor-text py-2 text-sm break-all select-none",
             todo.completed && "text-muted-foreground line-through"
