@@ -57,12 +57,19 @@ export function TodoApp() {
   )
 
   return (
-    <div className="flex flex-col gap-4">
-      <p className="text-xs text-muted-foreground">
-        {canSave
-          ? "할 일은 이 브라우저에 저장됩니다"
-          : "이 브라우저에서는 할 일이 저장되지 않습니다"}
-      </p>
+    <div className="flex flex-col gap-4 rounded-2xl border bg-card p-4 shadow-sm">
+      <div className="flex items-center justify-between text-xs text-muted-foreground">
+        <span>
+          {canSave
+            ? "할 일은 이 브라우저에 저장됩니다"
+            : "이 브라우저에서는 할 일이 저장되지 않습니다"}
+        </span>
+        {todos.length > 0 && (
+          <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 font-medium tabular-nums">
+            {completedCount}/{todos.length} 완료
+          </span>
+        )}
+      </div>
       <Input
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
@@ -83,13 +90,13 @@ export function TodoApp() {
         </TabsList>
       </Tabs>
       {visibleTodos.length === 0 ? (
-        <p className="py-6 text-center text-sm text-muted-foreground">
+        <p className="rounded-lg border border-dashed py-10 text-center text-sm text-muted-foreground">
           {todos.length === 0
             ? "할 일이 없습니다"
             : "해당하는 할 일이 없습니다"}
         </p>
       ) : (
-        <ul className="flex flex-col gap-1">
+        <ul className="flex flex-col gap-2">
           {visibleTodos.map((todo) => (
             <TodoItem
               key={todo.id}
@@ -159,7 +166,7 @@ function TodoItem({
   }
 
   return (
-    <li className="group flex min-h-11 items-center gap-3 rounded-lg px-2 hover:bg-muted/50">
+    <li className="group flex min-h-11 items-center gap-3 rounded-xl border bg-background px-3 transition-colors hover:bg-muted/50">
       <Checkbox
         checked={todo.completed}
         onCheckedChange={onToggle}
