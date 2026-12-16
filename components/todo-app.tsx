@@ -75,7 +75,9 @@ export function TodoApp() {
         <TabsList aria-label="필터">
           {FILTERS.map(({ value, label }) => (
             <TabsTrigger key={value} value={value}>
-              {label}
+              <span className="bg-[linear-gradient(90deg,#ef4444,#f97316,#eab308,#22c55e,#3b82f6,#6366f1,#a855f7)] bg-clip-text font-bold text-transparent">
+                {label}
+              </span>
             </TabsTrigger>
           ))}
         </TabsList>
